@@ -1,0 +1,34 @@
+## Ignore Visual Studio temporary files, build results, and user-specific settings.
+
+# User-specific files
+*.suo
+*.user
+*.userresource
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+**/bin/
+**/obj/
+
+# Visual Studio cache directory
+.vs/
+
+# NuGet Packages
+# (Thư mục chứa các thư viện tải về từ NuGet, có thể tự động khôi phục nên không cần push lên Git)
+packages/
+
+# Microsoft SQL Server files (Nếu có Database đính kèm cục bộ)
+*.mdf
+*.ldf
+*.ndf
+
+# OS Metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
