@@ -1,7 +1,528 @@
-﻿
+@model CMP175_Project.Models.UserAccount
 @{
-    ViewBag.Title = "Register";
+    Layout = null;
 }
 
-<h2>Register</h2>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Language Center Management System</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --secondary: #6366f1;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #2e1065 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* Background animated blobs for modern aesthetic */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            opacity: 0.45;
+            animation: bubble 15s infinite alternate;
+        }
+
+        .blob-1 {
+            background: rgba(139, 92, 246, 0.6);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            background: rgba(99, 102, 241, 0.6);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: 5s;
+        }
+
+        @keyframes bubble {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(30px, -50px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .register-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 680px;
+            padding: 10px;
+        }
+
+        .register-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(160%);
+            -webkit-backdrop-filter: blur(25px) saturate(160%);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 45px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand-logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .brand-logo::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border: 2px solid var(--primary);
+            border-radius: 22px;
+            opacity: 0.3;
+        }
+
+        .brand-title {
+            color: var(--text-primary);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .brand-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Error Message Alert */
+        .alert-error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: #fca5a5;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Responsive Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 20px;
+            row-gap: 5px;
+        }
+
+        .grid-full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                column-gap: 0;
+            }
+            .grid-full-width {
+                grid-column: span 1;
+            }
+            .register-card {
+                padding: 35px 20px;
+            }
+        }
+
+        /* Input Styles */
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            margin-left: 4px;
+            transition: color 0.3s;
+        }
+
+        .input-control-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            color: var(--text-secondary);
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .input-control {
+            width: 100%;
+            max-width: 100% !important;
+            padding: 16px 20px 16px 50px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Special styling for Select control */
+        select.input-control {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            cursor: pointer;
+            padding-right: 40px; /* space for arrow icon */
+        }
+
+        /* Custom dropdown arrow for select elements */
+        .select-wrapper::after {
+            content: "\f078";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            pointer-events: none;
+            transition: color 0.3s;
+        }
+
+        .form-group:focus-within .select-wrapper::after {
+            color: var(--primary);
+        }
+
+        select.input-control option {
+            background: #101524; /* Dark solid color background for select options */
+            color: var(--text-primary);
+        }
+
+        .input-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.3);
+        }
+
+        .input-control::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Focus styles for labels and icons */
+        .form-group:focus-within .input-label {
+            color: var(--primary);
+        }
+        .form-group:focus-within .input-icon {
+            color: var(--primary);
+        }
+
+        /* Password show/hide toggle */
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s;
+            padding: 4px;
+            background: none;
+            border: none;
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-toggle:hover {
+            color: var(--text-primary);
+        }
+
+        /* Register Button */
+        .btn-register {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-register:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.35);
+        }
+
+        /* Design Footer in card */
+        .card-footer {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .card-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .card-footer a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="register-wrapper">
+        <div class="register-card">
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h1 class="brand-title">Language Center</h1>
+                <p class="brand-subtitle">Create your account to start learning!</p>
+            </div>
+
+            <!-- Server-Side Error Alert -->
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert-error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>@ViewBag.Error</span>
+                </div>
+            }
+            
+            <!-- Client-Side Password Error Alert -->
+            <div class="alert-error" id="clientError" style="display: none;">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="clientErrorText"></span>
+            </div>
+
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { id = "registerForm", onsubmit = "return validateForm()" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-grid">
+                    <!-- FullName Input -->
+                    <div class="form-group">
+                        <label class="input-label" for="FullName">Full Name</label>
+                        <div class="input-control-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="FullName" name="FullName" class="input-control" placeholder="John Doe" required value="@(Model != null ? Model.FullName : "")" />
+                        </div>
+                    </div>
+
+                    <!-- Username Input -->
+                    <div class="form-group">
+                        <label class="input-label" for="Username">Username</label>
+                        <div class="input-control-wrapper">
+                            <i class="fa-regular fa-id-badge input-icon"></i>
+                            <input type="text" id="Username" name="Username" class="input-control" placeholder="johndoe99" required value="@(Model != null ? Model.Username : "")" />
+                        </div>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="form-group">
+                        <label class="input-label" for="Email">Email</label>
+                        <div class="input-control-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="Email" name="Email" class="input-control" placeholder="example@domain.com" required value="@(Model != null ? Model.Email : "")" />
+                        </div>
+                    </div>
+
+                    <!-- Phone Input -->
+                    <div class="form-group">
+                        <label class="input-label" for="Phone">Phone number</label>
+                        <div class="input-control-wrapper">
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input type="tel" id="Phone" name="Phone" class="input-control" placeholder="0987654321" value="@(Model != null ? Model.Phone : "")" />
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="form-group">
+                        <label class="input-label" for="password">Password</label>
+                        <div class="input-control-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="password" name="password" class="input-control" placeholder="**********" required />
+                            <button type="button" class="password-toggle" id="passwordToggle" onclick="togglePasswordVisibility('password', 'toggleIcon1')">
+                                <i class="fa-regular fa-eye-slash" id="toggleIcon1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password Input -->
+                    <div class="form-group">
+                        <label class="input-label" for="confirmPassword">Confirm Password</label>
+                        <div class="input-control-wrapper">
+                            <i class="fa-solid fa-key input-icon"></i>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="input-control" placeholder="**********" required />
+                            <button type="button" class="password-toggle" id="confirmPasswordToggle" onclick="togglePasswordVisibility('confirmPassword', 'toggleIcon2')">
+                                <i class="fa-regular fa-eye-slash" id="toggleIcon2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Role Select Input -->
+                    <div class="form-group grid-full-width">
+                        <label class="input-label" for="Role">Register as</label>
+                        <div class="input-control-wrapper select-wrapper">
+                            <i class="fa-solid fa-user-tag input-icon"></i>
+                            <select id="Role" name="Role" class="input-control" required>
+                                <option value="Student" @(Model != null && Model.Role == "Student" ? "selected" : "")>Student</option>
+                                <option value="Instructor" @(Model != null && Model.Role == "Instructor" ? "selected" : "")>Instructor</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-register">
+                    <span>Register</span>
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+            }
+
+            <div class="card-footer">
+                <span>Already have an account? </span>
+                <a href="@Url.Action("Login", "Account")">Login now!</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password visibility toggle script & Form Validation -->
+    <script>
+        function togglePasswordVisibility(fieldId, iconId) {
+            var passwordField = document.getElementById(fieldId);
+            var toggleIcon = document.getElementById(iconId);
+            
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleIcon.classList.remove("fa-regular", "fa-eye-slash");
+                toggleIcon.classList.add("fa-solid", "fa-eye");
+            } else {
+                passwordField.type = "password";
+                toggleIcon.classList.remove("fa-solid", "fa-eye");
+                toggleIcon.classList.add("fa-regular", "fa-eye-slash");
+            }
+        }
+
+        function validateForm() {
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+            var clientError = document.getElementById("clientError");
+            var clientErrorText = document.getElementById("clientErrorText");
+
+            // Hide error initially
+            clientError.style.display = "none";
+
+            if (password !== confirmPassword) {
+                clientErrorText.innerText = "Passwords do not match.";
+                clientError.style.display = "flex";
+                // Scroll to top of card to see error
+                document.querySelector(".register-card").scrollIntoView({ behavior: 'smooth' });
+                return false;
+            }
+
+            if (password.length < 6) {
+                clientErrorText.innerText = "Password must be at least 6 characters long.";
+                clientError.style.display = "flex";
+                document.querySelector(".register-card").scrollIntoView({ behavior: 'smooth' });
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</body>
+</html>
