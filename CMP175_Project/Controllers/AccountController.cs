@@ -11,11 +11,9 @@ namespace CMP175_Project.Controllers
     {
         private LanguageCenterDataContext db = new LanguageCenterDataContext();
 
-        // GET: Account/Login
         [HttpGet]
         public ActionResult Login()
         {
-            // Nếu đã đăng nhập rồi thì chuyển hướng về trang chủ
             if (Session["UserId"] != null)
             {
                 return RedirectToAction("Index", "Home");
@@ -95,5 +93,11 @@ namespace CMP175_Project.Controllers
                 return false;
             }
         }
+
+        public ActionResult Register()
+        {
+            return View();
+        }
+
     }
 }
